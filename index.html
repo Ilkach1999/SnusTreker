@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>💊 TREKER PRO</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 16px 120px;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow-x: hidden;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .app-header h1 {
+            font-size: 40px;
+            font-weight: 900;
+            color: #E94560;
+            text-shadow: 0 0 30px rgba(233, 69, 96, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .app-header p {
+            color: #8899AA;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .card {
+            background: rgba(15, 52, 96, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            animation: fadeUp 0.3s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .big-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: #E94560;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .label {
+            font-size: 13px;
+            color: #8899AA;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s;
+            text-align: center;
+            letter-spacing: 0.5px;
+            background: #1a1a2e;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+            opacity: 0.85;
+        }
+
+        .btn-red { background: linear-gradient(135deg, #E94560, #c0392b); }
+        .btn-purple { background: linear-gradient(135deg, #533483, #3b1f6e); }
+        .btn-orange { background: linear-gradient(135deg, #F9A826, #d68910); }
+        .btn-green { background: linear-gradient(135deg, #22A39F, #1a7a72); }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.2);
+            color: #ccc;
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .row .btn {
+            flex: 1;
+            font-size: 14px;
+            padding: 12px 6px;
+            margin-top: 0;
+        }
+
+        .install-btn {
+            background: linear-gradient(135deg, #FFD700, #FFB347);
+            color: #000;
+            font-weight: 900;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        .hidden { display: none !important; }
+
+        .stat-box {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 900;
+            color: #E94560;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #8899AA;
+            margin-top: 4px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            color: #8899AA;
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: #E94560;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .history-item {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .delete-btn {
+            background: #E94560;
+            border: none;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .tabs {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            background: rgba(15, 52, 96, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 8px 16px;
+            gap: 8px;
+            z-index: 50;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 14px;
+            background: transparent;
+            color: #8899AA;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #E94560;
+            color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #22A39F;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            z-index: 100;
+            animation: slideUp 0.3s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-header">
+        <h1>💊 TREKER PRO</h1>
+        <p>гибкий контроль • всё настраивается</p>
+    </div>
+
+    <!-- TAB 1: ТРЕКЕР -->
+    <div id="tab-tracker" class="tab-content active">
+        <!-- Снюс -->
+        <div class="card">
+            <div class="card-title">🧊 Снюс сегодня</div>
+            <div class="big-number" id="snus-count">0</div>
+            <div class="label"><span id="snus-nicotine">0 мг</span> никотина • <span id="snus-cost">0 ₽</span></div>
+            <button class="btn btn-red" onclick="addSnus()">➕ ЗАКИНУЛ СЕЙЧАС</button>
+            <div class="label" style="margin-top:8px; font-style: italic;" id="snus-time"></div>
+        </div>
+
+        <!-- Сигареты -->
+        <div class="card">
+            <div class="card-title">🚬 Сигареты сегодня</div>
+            <div class="big-number" id="cig-count">0</div>
+            <button class="btn btn-red" onclick="addCig()">🚬 +1 СИГАРЕТА</button>
+        </div>
+
+        <!-- Алкоголь -->
+        <div class="card">
+            <div class="card-title">🍷 Алкоголь сегодня</div>
+            <div class="big-number" id="alc-volume">0 мл</div>
+            <div class="label" id="alc-desc">0 г чистого спирта</div>
+            <div class="row">
+                <button class="btn btn-purple" onclick="addAlcohol(500, 5)">🍺 500мл 5%</button>
+                <button class="btn btn-purple" onclick="addAlcohol(50, 40)">🥃 50мл 40%</button>
+                <button class="btn btn-purple" onclick="addAlcohol(150, 13)">🍷 150мл 13%</button>
+            </div>
+        </div>
+
+        <!-- Сводка -->
+        <div class="card" style="background: rgba(233, 69, 96, 0.1); border-color: rgba(233,69,96,0.3);">
+            <div class="card-title">📊 Сводка за день</div>
+            <div class="row" style="margin-top:0;">
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-total-cost">0 ₽</div>
+                    <div class="stat-label">Расход</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-nicotine-all">0 мг</div>
+                    <div class="stat-label">Никотин</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-promille">0.00 ‰</div>
+                    <div class="stat-label">Алкоголь</div>
+                </div>
+            </div>
+        </div>
+
+        <button id="install-btn" class="btn install-btn hidden" onclick="installApp()">📲 УСТАНОВИТЬ ПРИЛОЖЕНИЕ</button>
+        <button class="btn btn-green" onclick="resetDay()" style="margin-top:20px;">🔄 НОВЫЙ ДЕНЬ</button>
+    </div>
+
+    <!-- TAB 2: ПАЧКИ И ИСТОРИЯ -->
+    <div id="tab-packs" class="tab-content">
+        <div class="card">
+            <div class="card-title">🛒 Купить пачку</div>
+            <button class="btn btn-orange" onclick="buyPack()">🛒 ЗАПИСАТЬ ПОКУПКУ (СЕЙЧАС)</button>
+            <div class="label" style="margin-top:8px;" id="pack-last-buy"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📋 История покупок</div>
+            <div id="pack-history-container">
+                <div class="label">Пока нет записей</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: НАСТРОЙКИ -->
+    <div id="tab-settings" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚙️ Параметры снюса</div>
+            <div class="input-group">
+                <label>Цена пачки (₽)</label>
+                <input type="number" id="input-pack-price" placeholder="350" onchange="updateConfig()">
+            </div>
+            <div class="input-group">
+                <label>Пакетиков в пачке</label>
+                <input type="number" id="input-pack-pucks" placeholder="20" onchange="updateConfig()">
+            </div>
+            <div class="input-group">
+                <label>Никотина в 1 пакетике (мг)</label>
+                <input type="number" id="input-pack-mg" placeholder="16" onchange="updateConfig()">
+            </div>
+            <div class="input-group">
+                <label>Ваш вес (кг, для промилле)</label>
+                <input type="number" id="input-weight" placeholder="70" onchange="updateConfig()">
+            </div>
+            <button class="btn btn-green" onclick="saveSettings()">💾 СОХРАНИТЬ НАСТРОЙКИ</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📈 Общая статистика</div>
+            <div class="row" style="margin-top:0;">
+                <div class="stat-box">
+                    <div class="stat-value" id="total-snus">0</div>
+                    <div class="stat-label">Снюс всего</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="total-cigs">0</div>
+                    <div class="stat-label">Сигарет</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="total-alc">0 л</div>
+                    <div class="stat-label">Алкоголь</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-outline btn-red" onclick="resetAll()" style="margin-top:20px;">🗑 СБРОСИТЬ ВСЁ</button>
+    </div>
+
+    <!-- НАВИГАЦИЯ -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-tracker', this)">📋 Трекер</button>
+        <button class="tab-btn" onclick="switchTab('tab-packs', this)">🛒 Пачки</button>
+        <button class="tab-btn" onclick="switchTab('tab-settings', this)">⚙️ Настройки</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
